@@ -103,34 +103,37 @@ Or delete the two theme folders from `~/.local/share/themes` or `/usr/share/them
 
 ## Development
 
+The source is split by variant:
+
+| Folder | Contents |
+|---|---|
+| `light/`, `dark/` | What differs per variant: `index.theme` and the colours for GTK 2, 3 and 4 |
+| `common/` | Widget rules shared by both variants, per GTK version |
+| `xfwm4/` | `render.py`, which draws the window manager images |
+
+Meson combines them at install time into the two theme folders. The light
+theme also gets the dark CSS as `gtk-dark.css`, for apps that prefer dark.
+
 The xfwm4 images and `themerc` are generated, not drawn by hand. Sizes,
 colours and icon shapes live in `xfwm4/render.py`, which meson runs at build
-time; the output goes to `build/themes/<Theme>/`. Corners are XPM files because
-xfwm4 takes the window shape from XPM transparency only; everything else is PNG.
-`themes/<Theme>/` holds only each variant's `index.theme` and `meson.build`.
+time; the output goes to `build/light/` and `build/dark/`. Corners are XPM
+files because xfwm4 takes the window shape from XPM transparency only;
+everything else is PNG.
 
-The GTK 3 theme lives in `gtk-3.0/` and works the same way as GTK 4 below:
-it loads GTK 3's built-in Adwaita at runtime and restyles it.
-`colors-light.css` and `colors-dark.css` set the colours, `common.css`
-holds the widget rules (including Xfce panel and Thunar details). GTK 3 CSS
-has no `oklab()`, so the accent text colours are precomputed libadwaita values.
-Preview with `gtk3-widget-factory`, or `tools/gtk3-demo.py --menu` for menus.
+GTK 3 loads GTK 3's built-in Adwaita at runtime and restyles it.
+`<variant>/gtk-3.0/colors-<variant>.css` sets the colours and
+`common/gtk-3.0/common.css` holds the widget rules (including Xfce panel and
+Thunar details). GTK 3 CSS has no `oklab()`, so the accent text colours are
+precomputed libadwaita values. Preview with `gtk3-widget-factory`.
 
-The GTK 4 theme lives in `gtk-4.0/`. It loads GTK's built-in theme at runtime
-and restyles it: `light.css` and `dark.css` set the colours,
-`common.css` holds the widget rules. To preview it, run the demo window:
+GTK 4 works the same way with GTK's built-in theme: `<variant>/gtk-4.0/gtk.css`
+sets the colours and `common/gtk-4.0/common.css` holds the widget rules. Preview with
+`gtk4-widget-factory`.
 
-```sh
-GTK_THEME=Adwaita-openSUSE-xfce tools/gtk4-demo.py   # this theme
-tools/gtk4-demo.py --adw                      # libadwaita, for comparison
-```
-
-Add `--dark` for the dark variant, `--menu` to open the menu.
-
-The GTK 2 theme lives in `gtk-2.0/` and is drawn by the Murrine engine with
-gradients and gloss turned off. `light.rc` and `dark.rc` set the colours
-(pre-blended, GTK 2 has no transparency) and become `gtkrc`; `common.rc` holds
-the widget rules. Preview it with any GTK 2 app.
+GTK 2 is drawn by the Murrine engine with gradients and gloss turned off.
+`<variant>/gtk-2.0/gtkrc` sets the colours (pre-blended, GTK 2 has no
+transparency) and includes `common/gtk-2.0/common.rc`, which holds the widget
+rules. Preview it with any GTK 2 app.
 
 ## License
 

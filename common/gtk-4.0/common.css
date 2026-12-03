@@ -1,0 +1,605 @@
+/* Adwaita-openSUSE-xfce: GTK 4 widget styles shared by light and dark
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Colours come from the variables set in gtk.css / gtk-dark.css.
+ * Shapes follow libadwaita 1.10: translucent buttons, 9px radius,
+ * pill-shaped switches, scales and scrollbars.
+ */
+
+/* ---------------------------------------------------------------- base */
+
+window,
+.background {
+  background-color: var(--window-bg);
+  color: var(--window-fg);
+}
+
+.view,
+textview > text,
+list,
+listview,
+columnview,
+gridview {
+  background-color: var(--view-bg);
+  color: var(--view-fg);
+}
+
+selection,
+textview > text > selection {
+  background-color: var(--selected-bg);
+  color: var(--selected-fg);
+}
+
+separator {
+  background-color: color-mix(in srgb, currentColor var(--border-opacity), transparent);
+}
+
+link,
+button.link {
+  color: var(--accent);
+}
+
+*:focus-visible {
+  outline-color: var(--focus-ring);
+}
+
+/* ------------------------------------------------------------ headerbar */
+
+headerbar {
+  min-height: 46px;
+  padding: 0 6px;
+  border: none;
+  background: var(--headerbar-bg);
+  color: var(--headerbar-fg);
+  box-shadow: inset 0 -1px var(--headerbar-shade);
+}
+
+headerbar:backdrop {
+  background: var(--headerbar-backdrop);
+}
+
+headerbar:backdrop > windowhandle {
+  filter: opacity(0.5);
+}
+
+headerbar .title {
+  font-weight: bold;
+}
+
+/* Window controls: round, faint background circle */
+windowcontrols > button,
+windowcontrols > button:hover,
+windowcontrols > button:active {
+  min-width: 24px;
+  min-height: 24px;
+  padding: 5px;
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+
+windowcontrols > button > image {
+  min-width: 16px;
+  min-height: 16px;
+  padding: 4px;
+  border-radius: 100%;
+  background-color: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+windowcontrols > button:hover > image {
+  background-color: color-mix(in srgb, currentColor 15%, transparent);
+}
+
+windowcontrols > button:active > image {
+  background-color: color-mix(in srgb, currentColor 30%, transparent);
+}
+
+/* -------------------------------------------------------------- buttons */
+
+button {
+  min-height: 24px;
+  min-width: 16px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 9px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  color: inherit;
+  box-shadow: none;
+  font-weight: bold;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+}
+
+button.image-button {
+  min-width: 24px;
+  padding: 5px;
+}
+
+button:hover {
+  background: color-mix(in srgb, currentColor 15%, transparent);
+}
+
+button:active,
+button:checked {
+  background: color-mix(in srgb, currentColor 30%, transparent);
+}
+
+button:checked:hover {
+  background: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+button:disabled {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  color: inherit;
+  filter: opacity(0.5);
+}
+
+/* Flat buttons, and buttons in headerbars */
+button.flat,
+headerbar button:not(.suggested-action):not(.destructive-action),
+popover.menu button.flat {
+  background: transparent;
+}
+
+button.flat:hover,
+headerbar button:not(.suggested-action):not(.destructive-action):hover {
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+
+button.flat:active,
+button.flat:checked,
+headerbar button:not(.suggested-action):not(.destructive-action):active,
+headerbar button:not(.suggested-action):not(.destructive-action):checked {
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+
+button.flat:disabled,
+headerbar button:disabled {
+  background: transparent;
+}
+
+/* Coloured actions */
+button.suggested-action {
+  background: var(--accent-bg);
+  color: var(--accent-fg);
+}
+
+button.suggested-action:hover {
+  background: color-mix(in srgb, var(--accent-bg) 90%, var(--accent-fg));
+}
+
+button.suggested-action:active {
+  background: color-mix(in srgb, var(--accent-bg) 80%, black);
+}
+
+button.destructive-action {
+  background: color-mix(in srgb, var(--destructive-bg) 15%, transparent);
+  color: var(--destructive);
+}
+
+button.destructive-action:hover {
+  background: color-mix(in srgb, var(--destructive-bg) 22%, transparent);
+}
+
+button.destructive-action:active {
+  background: color-mix(in srgb, var(--destructive-bg) 35%, transparent);
+}
+
+button.circular {
+  border-radius: 9999px;
+}
+
+/* -------------------------------------------------------------- entries */
+
+entry,
+spinbutton:not(.vertical),
+searchbar entry,
+passwordentry {
+  min-height: 34px;
+  padding-left: 9px;
+  padding-right: 9px;
+  border: none;
+  border-radius: 9px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  color: inherit;
+  box-shadow: none;
+  outline: 0 solid transparent;
+  outline-offset: -2px;
+}
+
+entry:focus-within,
+spinbutton:focus-within:not(.vertical) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+entry:disabled,
+spinbutton:disabled:not(.vertical) {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  color: inherit;
+  filter: opacity(0.5);
+}
+
+spinbutton:not(.vertical) {
+  padding-right: 0;
+}
+
+/* Spin buttons: flat +/- buttons with a thin divider */
+spinbutton:not(.vertical) > button.image-button.up:not(.flat),
+spinbutton:not(.vertical) > button.image-button.down:not(.flat) {
+  min-width: 34px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 1px 0 color-mix(in srgb, currentColor 10%, transparent);
+}
+
+spinbutton:not(.vertical) > button.image-button.up:not(.flat):hover,
+spinbutton:not(.vertical) > button.image-button.down:not(.flat):hover {
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  color: inherit;
+}
+
+spinbutton:not(.vertical) > button.image-button.up:not(.flat):active,
+spinbutton:not(.vertical) > button.image-button.down:not(.flat):active {
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  box-shadow: inset 1px 0 color-mix(in srgb, currentColor 10%, transparent);
+}
+
+spinbutton:not(.vertical) > button.image-button.up:not(.flat):disabled,
+spinbutton:not(.vertical) > button.image-button.down:not(.flat):disabled {
+  background: transparent;
+  color: inherit;
+  filter: opacity(0.3);
+}
+
+spinbutton:not(.vertical) > button.image-button.up:not(.flat):dir(ltr):last-child,
+spinbutton:not(.vertical) > button.image-button.down:not(.flat):dir(ltr):last-child {
+  border-radius: 0 9px 9px 0;
+}
+
+spinbutton:not(.vertical) > button.image-button.up:not(.flat):dir(rtl):first-child,
+spinbutton:not(.vertical) > button.image-button.down:not(.flat):dir(rtl):first-child {
+  border-radius: 9px 0 0 9px;
+}
+
+/* ------------------------------------------------- check, radio, switch */
+
+check,
+radio {
+  min-width: 14px;
+  min-height: 14px;
+  padding: 3px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, currentColor var(--border-opacity), transparent);
+}
+
+checkbutton:hover check:not(:checked):not(:indeterminate),
+checkbutton:hover radio:not(:checked):not(:indeterminate) {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, currentColor 30%, transparent);
+}
+
+check {
+  border-radius: 6px;
+}
+
+radio {
+  border-radius: 100%;
+}
+
+check:checked,
+check:indeterminate,
+radio:checked,
+radio:indeterminate {
+  background: var(--accent-bg);
+  color: var(--accent-fg);
+  box-shadow: none;
+}
+
+check:disabled,
+radio:disabled {
+  filter: opacity(0.5);
+}
+
+switch {
+  padding: 3px;
+  border: none;
+  border-radius: 14px;
+  background: color-mix(in srgb, currentColor 15%, transparent);
+  color: inherit;
+  box-shadow: none;
+}
+
+switch:hover {
+  background: color-mix(in srgb, currentColor 20%, transparent);
+}
+
+switch:checked {
+  background: var(--accent-bg);
+  color: var(--accent-fg);
+}
+
+switch > slider {
+  min-width: 20px;
+  min-height: 20px;
+  margin: 0;
+  border: none;
+  border-radius: 100%;
+  background: var(--slider-bg);
+  box-shadow: 0 2px 4px rgb(0 0 6 / 20%);
+}
+
+switch:disabled {
+  filter: opacity(0.5);
+}
+
+/* ---------------------------------------------- scale, progress, level */
+
+scale > trough,
+progressbar > trough,
+levelbar > trough {
+  border: none;
+  border-radius: 99px;
+  background: color-mix(in srgb, currentColor 15%, transparent);
+  box-shadow: none;
+}
+
+scale > trough > highlight,
+progressbar > trough > progress {
+  margin: 0;
+  border: none;
+  border-radius: 99px;
+  background: var(--accent-bg);
+  box-shadow: none;
+}
+
+progressbar.horizontal > trough,
+progressbar.horizontal > trough > progress {
+  min-height: 6px;
+}
+
+progressbar.horizontal > trough > progress,
+progressbar.vertical > trough > progress {
+  margin: 0;
+}
+
+progressbar.vertical > trough,
+progressbar.vertical > trough > progress {
+  min-width: 6px;
+}
+
+scale > trough > slider {
+  min-width: 20px;
+  min-height: 20px;
+  margin: -8px;
+  border: none;
+  border-radius: 100%;
+  background: var(--slider-bg);
+  box-shadow: 0 1px 3px 1px rgb(0 0 6 / 15%), 0 0 0 1px rgb(0 0 6 / 7%);
+}
+
+scale > trough > slider:hover {
+  background: color-mix(in srgb, var(--slider-bg) 92%, black);
+}
+
+levelbar > trough > block {
+  border: none;
+  border-radius: 99px;
+  box-shadow: none;
+}
+
+levelbar > trough > block.filled,
+levelbar > trough > block.high,
+levelbar > trough > block.full {
+  background: var(--accent-bg);
+}
+
+levelbar > trough > block.low {
+  background: var(--warning-bg);
+}
+
+levelbar > trough > block.empty {
+  background: transparent;
+}
+
+/* ------------------------------------------------------------- notebook */
+
+notebook > header {
+  border: none;
+  background: var(--window-bg);
+  box-shadow: inset 0 -1px var(--headerbar-shade);
+}
+
+notebook > header > tabs > tab {
+  min-height: 30px;
+  min-width: 30px;
+  padding: 3px 12px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: color-mix(in srgb, currentColor 75%, transparent);
+  box-shadow: none;
+}
+
+notebook > header > tabs > tab:hover {
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+
+notebook > header > tabs > tab:checked {
+  color: var(--window-fg);
+}
+
+notebook > header.top > tabs > tab:checked { box-shadow: inset 0 -3px var(--accent-bg); }
+notebook > header.bottom > tabs > tab:checked { box-shadow: inset 0 3px var(--accent-bg); }
+notebook > header.left > tabs > tab:checked { box-shadow: inset -3px 0 var(--accent-bg); }
+notebook > header.right > tabs > tab:checked { box-shadow: inset 3px 0 var(--accent-bg); }
+
+notebook > stack:not(:only-child) {
+  background: var(--view-bg);
+}
+
+/* ------------------------------------------------------- sidebar, lists */
+
+.sidebar,
+.navigation-sidebar {
+  border: none;
+  background: var(--sidebar-bg);
+}
+
+.sidebar .navigation-sidebar {
+  background: transparent;
+}
+
+.sidebar:backdrop,
+.navigation-sidebar:backdrop {
+  background: var(--sidebar-backdrop);
+}
+
+.navigation-sidebar {
+  padding: 6px 0;
+}
+
+.navigation-sidebar > row {
+  min-height: 36px;
+  margin: 0 6px 2px;
+  padding: 0 8px;
+  border-radius: 9px;
+}
+
+.navigation-sidebar > row:hover {
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+
+.navigation-sidebar > row:selected {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  color: inherit;
+}
+
+.sidebar + separator,
+separator.sidebar {
+  background: var(--sidebar-border);
+}
+
+row:selected,
+listview > row:selected,
+gridview > child:selected,
+columnview > listview > row:selected {
+  background: var(--selected-bg);
+  color: var(--selected-fg);
+}
+
+row.activatable:hover {
+  background-color: color-mix(in srgb, currentColor 4%, transparent);
+}
+
+list.boxed-list {
+  border-radius: 12px;
+  background: var(--card-bg);
+  box-shadow: 0 0 0 1px var(--card-shade), 0 1px 2px rgb(0 0 6 / 5%);
+}
+
+list.boxed-list > row {
+  border-bottom: 1px solid var(--card-shade);
+}
+
+list.boxed-list > row:first-child {
+  border-radius: 12px 12px 0 0;
+}
+
+list.boxed-list > row:last-child {
+  border-bottom: none;
+  border-radius: 0 0 12px 12px;
+}
+
+frame > border,
+scrolledwindow.frame,
+.frame {
+  border: 1px solid color-mix(in srgb, currentColor var(--border-opacity), transparent);
+  border-radius: 0;
+}
+
+/* --------------------------------------------------------- popovers, menus */
+
+popover > contents,
+popover > arrow {
+  border: none;
+  background: var(--popover-bg);
+  color: var(--popover-fg);
+  box-shadow: 0 1px 5px 1px rgb(0 0 0 / 9%), 0 2px 14px 3px rgb(0 0 0 / 5%),
+              0 0 0 1px rgb(0 0 6 / 14%);
+}
+
+popover > contents {
+  padding: 6px;
+  border-radius: 15px;
+}
+
+popover.menu modelbutton {
+  min-height: 32px;
+  min-width: 40px;
+  padding: 0 12px;
+  border-radius: 9px;
+}
+
+popover.menu modelbutton:hover,
+popover.menu modelbutton:selected {
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+
+menubar {
+  padding: 0 4px;
+  background: var(--window-bg);
+  box-shadow: inset 0 -1px var(--shade);
+}
+
+menubar > item {
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+menubar > item:hover,
+menubar > item:selected {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  box-shadow: none;
+}
+
+tooltip,
+tooltip.background {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 9px;
+  background: rgb(0 0 6 / 80%);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+/* ------------------------------------------------------------ scrollbars */
+
+scrollbar {
+  border: none;
+  background: transparent;
+}
+
+scrollbar > range > trough {
+  border: none;
+  background: transparent;
+}
+
+scrollbar > range > trough > slider {
+  min-width: 8px;
+  min-height: 8px;
+  border: none;
+  border-radius: 99px;
+  background: color-mix(in srgb, currentColor 20%, transparent);
+}
+
+scrollbar > range > trough > slider:hover {
+  background: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+scrollbar > range > trough > slider:active {
+  background: color-mix(in srgb, currentColor 60%, transparent);
+}

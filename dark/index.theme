@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Adwaita-openSUSE-xfce-dark
+Comment=libadwaita-style theme for openSUSE Xfce (GTK 2, GTK 3, GTK 4, Xfwm4)
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Adwaita-openSUSE-xfce-dark
+MetacityTheme=Adwaita-openSUSE-xfce-dark
+IconTheme=Adwaita
+CursorTheme=Adwaita
+ButtonLayout=:minimize,maximize,close

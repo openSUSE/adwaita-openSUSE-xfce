@@ -1,0 +1,73 @@
+/* Adwaita-openSUSE-xfce: GTK 4, dark colours
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Builds on GTK's own built-in theme (loaded from GTK at runtime, not
+ * shipped here) and restyles it with the libadwaita 1.10 palette.
+ */
+@import url("resource:///org/gtk/libgtk/theme/Default/Default-dark.css");
+@import url("common.css");
+
+:root {
+  --window-bg: #222226;
+  --window-fg: #ffffff;
+  --view-bg: #1d1d20;
+  --view-fg: #ffffff;
+  /* Flat titlebar in the window colour, like libadwaita apps and xfwm4 */
+  --headerbar-bg: #222226;
+  --headerbar-backdrop: #222226;
+  --headerbar-fg: #ffffff;
+  --headerbar-shade: rgb(0 0 6 / 36%);
+  --sidebar-bg: #2e2e32;
+  --sidebar-backdrop: #28282c;
+  --sidebar-border: rgb(0 0 6 / 36%);
+  --popover-bg: #36363a;
+  --popover-fg: #ffffff;
+  --card-bg: rgb(255 255 255 / 8%);
+  --card-shade: rgb(0 0 6 / 36%);
+  --shade: rgb(0 0 6 / 25%);
+  --border-opacity: 15%;
+  --slider-bg: #e8e8e9;
+
+  /* solid accent for selections and focus rings */
+  --selected-bg: var(--accent-bg);
+  --selected-fg: var(--accent-fg);
+  --focus-ring: var(--accent-bg);
+  --accent-bg: #3584e4;
+  --accent-fg: #ffffff;
+  --accent: oklab(from var(--accent-bg) max(l, 0.85) a b);
+  --destructive-bg: #c01c28;
+  --destructive: oklab(from var(--destructive-bg) max(l, 0.85) a b);
+  --success-bg: #26a269;
+  --success: oklab(from var(--success-bg) max(l, 0.85) a b);
+  --warning-bg: #cd9309;
+  --warning: oklab(from var(--warning-bg) max(l, 0.85) a b);
+  --error-bg: #c01c28;
+  --error: oklab(from var(--error-bg) max(l, 0.85) a b);
+}
+
+/* Named colours, for apps that use them in their own CSS */
+@define-color accent_bg_color #3584e4;
+@define-color accent_fg_color #ffffff;
+@define-color accent_color #3584e4;
+@define-color window_bg_color #222226;
+@define-color window_fg_color #ffffff;
+@define-color view_bg_color #1d1d20;
+@define-color view_fg_color #ffffff;
+@define-color headerbar_bg_color #222226;
+@define-color headerbar_fg_color #ffffff;
+@define-color popover_bg_color #36363a;
+@define-color popover_fg_color #ffffff;
+@define-color theme_bg_color #222226;
+@define-color theme_fg_color #ffffff;
+@define-color theme_base_color #1d1d20;
+@define-color theme_text_color #ffffff;
+@define-color theme_selected_bg_color #3584e4;
+@define-color theme_selected_fg_color #ffffff;
+@define-color theme_unfocused_bg_color #222226;
+@define-color theme_unfocused_fg_color #ffffff;
+@define-color theme_unfocused_base_color #1d1d20;
+@define-color theme_unfocused_text_color #ffffff;
+@define-color theme_unfocused_selected_bg_color #3584e4;
+@define-color theme_unfocused_selected_fg_color #ffffff;
+@define-color borders rgba(255, 255, 255, 0.15);
+@define-color unfocused_borders rgba(255, 255, 255, 0.15);

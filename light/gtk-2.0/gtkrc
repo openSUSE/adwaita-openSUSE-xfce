@@ -1,0 +1,15 @@
+# Adwaita-openSUSE-xfce: GTK 2, light (libadwaita 1.10 palette)
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# GTK 2 has no alpha colours, so libadwaita's translucent values are
+# pre-blended over the window or view colour.
+
+gtk-color-scheme = "bg_color:#fafafb\nfg_color:#323237\nbase_color:#ffffff\ntext_color:#333338"
+gtk-color-scheme = "selected_bg_color:#3584e4\nselected_fg_color:#ffffff\nlink_color:#0461be"
+gtk-color-scheme = "tooltip_bg_color:#333338\ntooltip_fg_color:#ffffff"
+gtk-color-scheme = "insensitive_fg_color:#969699\nborder_color:#d4d4d6"
+gtk-color-scheme = "button_color:#e1e1e2\nbutton_hover:#d4d4d6\nbutton_active:#afafb2"
+gtk-color-scheme = "trough_color:#d4d4d6\nslider_color:#c8c8ca\nslider_hover:#969699\nscale_knob:#ffffff"
+gtk-color-scheme = "menu_color:#ffffff\nmenu_hover:#e6e6e6"
+
+include "common.rc"

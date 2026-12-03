@@ -1,0 +1,254 @@
+# Adwaita-openSUSE-xfce: GTK 2 widget styles shared by light and dark
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Drawn by the Murrine engine (gtk2-engine-murrine) with every gradient,
+# gloss and highlight turned off, for a flat libadwaita-like look.
+# Mostly here so Qt apps using the gtk2 style or platform theme pick up the
+# same colours as GTK 3 and GTK 4 apps.
+
+style "default" {
+  xthickness = 1
+  ythickness = 1
+
+  GtkWidget::focus-line-width = 1
+  GtkWidget::focus-padding = 0
+  GtkWidget::link-color = @link_color
+  GtkWidget::visited-link-color = @link_color
+  GtkWidget::wide-separators = 1
+  GtkWidget::separator-width = 1
+  GtkWidget::separator-height = 1
+
+  GtkButton::child-displacement-x = 0
+  GtkButton::child-displacement-y = 0
+  GtkButton::default-border = { 0, 0, 0, 0 }
+  GtkButton::default-outside-border = { 0, 0, 0, 0 }
+  GtkButton::inner-border = { 6, 6, 3, 3 }
+  GtkCheckButton::indicator-size = 16
+  GtkCheckMenuItem::indicator-size = 14
+  GtkExpander::expander-size = 14
+  GtkTreeView::expander-size = 14
+  GtkPaned::handle-size = 1
+  GtkScrolledWindow::scrollbar-spacing = 0
+  GtkScrolledWindow::scrollbars-within-bevel = 1
+  GtkToolbar::shadow-type = GTK_SHADOW_NONE
+  GtkMenuBar::shadow-type = GTK_SHADOW_NONE
+  GtkMenuBar::internal-padding = 0
+  GtkMenu::horizontal-padding = 0
+  GtkMenu::vertical-padding = 4
+  GtkSeparatorMenuItem::horizontal-padding = 0
+
+  fg[NORMAL]        = @fg_color
+  fg[PRELIGHT]      = @fg_color
+  fg[ACTIVE]        = @fg_color
+  fg[SELECTED]      = @selected_fg_color
+  fg[INSENSITIVE]   = @insensitive_fg_color
+
+  bg[NORMAL]        = @bg_color
+  bg[PRELIGHT]      = @button_hover
+  bg[ACTIVE]        = @button_color
+  bg[SELECTED]      = @selected_bg_color
+  bg[INSENSITIVE]   = @bg_color
+
+  base[NORMAL]      = @base_color
+  base[PRELIGHT]    = @base_color
+  base[ACTIVE]      = @selected_bg_color
+  base[SELECTED]    = @selected_bg_color
+  base[INSENSITIVE] = @bg_color
+
+  text[NORMAL]      = @text_color
+  text[PRELIGHT]    = @text_color
+  text[ACTIVE]      = @selected_fg_color
+  text[SELECTED]    = @selected_fg_color
+  text[INSENSITIVE] = @insensitive_fg_color
+
+  engine "murrine" {
+    animation           = FALSE
+    arrowstyle          = 1        # filled triangles
+    border_shades       = { 1.0, 1.0 }
+    colorize_scrollbar  = FALSE
+    comboboxstyle       = 0
+    contrast            = 0.6
+    expanderstyle       = 2        # arrows
+    focus_color         = @selected_bg_color
+    focusstyle          = 2        # coloured outline
+    glazestyle          = 0        # flat
+    glow_shade          = 1.0
+    glowstyle           = 0
+    gradient_shades     = { 1.0, 1.0, 1.0, 1.0 }
+    handlestyle         = 0
+    highlight_shade     = 1.0
+    lightborder_shade   = 1.0
+    lightborderstyle    = 0
+    listviewheaderstyle = 0
+    listviewstyle       = 0
+    menubaritemstyle    = 0
+    menubarstyle        = 0
+    menuitemstyle       = 0
+    menustyle           = 0
+    progressbarstyle    = 0
+    reliefstyle         = 0
+    rgba                = FALSE
+    roundness           = 5
+    scrollbarstyle      = 0
+    separatorstyle      = 0
+    shadow_shades       = { 1.0, 1.0 }
+    sliderstyle         = 0
+    stepperstyle        = 0
+    textstyle           = 0
+    toolbarstyle        = 0
+    trough_shades       = { 1.0, 1.0 }
+  }
+}
+
+# Buttons: filled, no border, like libadwaita
+style "button" {
+  xthickness = 3
+  ythickness = 3
+  bg[NORMAL]      = @button_color
+  bg[PRELIGHT]    = @button_hover
+  bg[ACTIVE]      = @button_active
+  bg[INSENSITIVE] = @bg_color
+  engine "murrine" {
+    contrast = 0.0
+  }
+}
+
+style "entry" {
+  xthickness = 4
+  ythickness = 4
+  bg[NORMAL] = @bg_color
+  engine "murrine" {
+    contrast = 0.8
+  }
+}
+
+style "notebook" {
+  xthickness = 3
+  ythickness = 3
+  bg[ACTIVE] = @button_color     # unselected tabs
+}
+
+style "scrollbar" {
+  # Qt's gtk2 style always draws the arrow buttons, so keep them for both
+  GtkRange::slider-width = 12
+  GtkRange::trough-border = 1
+  GtkRange::stepper-size = 14
+  GtkRange::stepper-spacing = 0
+  GtkRange::trough-under-steppers = 1
+  GtkScrollbar::min-slider-length = 40
+  bg[NORMAL]   = @slider_color
+  bg[PRELIGHT] = @slider_hover
+  bg[ACTIVE]   = @base_color      # trough
+  bg[SELECTED] = @slider_hover
+  engine "murrine" {
+    contrast  = 0.0
+    roundness = 8
+  }
+}
+
+style "scale" {
+  GtkRange::slider-width = 18
+  GtkRange::trough-border = 0
+  GtkScale::slider-length = 18
+  bg[NORMAL]   = @scale_knob
+  bg[PRELIGHT] = @scale_knob
+  bg[ACTIVE]   = @trough_color    # empty part
+  bg[SELECTED] = @selected_bg_color
+  engine "murrine" {
+    contrast  = 0.5
+    roundness = 9
+  }
+}
+
+style "progressbar" {
+  xthickness = 0
+  ythickness = 0
+  bg[NORMAL]   = @trough_color
+  bg[ACTIVE]   = @trough_color
+  bg[SELECTED] = @selected_bg_color
+  fg[PRELIGHT] = @selected_fg_color
+  engine "murrine" {
+    contrast  = 0.0
+    roundness = 4
+  }
+}
+
+style "menu" {
+  xthickness = 1
+  ythickness = 1
+  bg[NORMAL] = @menu_color
+  bg[SELECTED] = @menu_hover
+  engine "murrine" {
+    contrast  = 0.8
+    roundness = 0
+  }
+}
+
+style "menuitem" {
+  xthickness = 2
+  ythickness = 4
+  bg[PRELIGHT]   = @menu_hover
+  bg[SELECTED]   = @menu_hover
+  fg[PRELIGHT]   = @fg_color
+  text[PRELIGHT] = @text_color
+  engine "murrine" {
+    contrast  = 0.0
+    roundness = 4
+  }
+}
+
+style "menubar" {
+  bg[NORMAL] = @bg_color
+}
+
+style "menubaritem" {
+  xthickness = 6
+  ythickness = 4
+  bg[PRELIGHT]   = @button_color
+  bg[SELECTED]   = @button_color
+  fg[PRELIGHT]   = @fg_color
+  engine "murrine" {
+    contrast  = 0.0
+    roundness = 4
+  }
+}
+
+style "treeview-header" {
+  xthickness = 4
+  ythickness = 2
+  bg[NORMAL]   = @base_color
+  bg[PRELIGHT] = @button_color
+  bg[ACTIVE]   = @button_hover
+  engine "murrine" {
+    contrast  = 0.6
+    roundness = 0
+  }
+}
+
+style "tooltip" {
+  xthickness = 6
+  ythickness = 6
+  bg[NORMAL] = @tooltip_bg_color
+  fg[NORMAL] = @tooltip_fg_color
+  engine "murrine" {
+    contrast  = 0.0
+    roundness = 5
+  }
+}
+
+class "GtkWidget"      style "default"
+class "GtkButton"      style "button"
+class "GtkEntry"       style "entry"
+class "GtkSpinButton"  style "entry"
+class "GtkNotebook"    style "notebook"
+class "GtkScrollbar"   style "scrollbar"
+class "GtkScale"       style "scale"
+class "GtkProgressBar" style "progressbar"
+class "GtkMenu"        style "menu"
+class "GtkMenuBar"     style "menubar"
+
+widget_class "*<GtkMenuItem>*"                style "menuitem"
+widget_class "*<GtkMenuBar>.<GtkMenuItem>*"   style "menubaritem"
+widget_class "*.<GtkTreeView>.<GtkButton>"    style "treeview-header"
+widget_class "*.<GtkCList>.<GtkButton>"       style "treeview-header"
+widget "gtk-tooltip*"                         style "tooltip"

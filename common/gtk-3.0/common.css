@@ -1,0 +1,1281 @@
+/* Adwaita-openSUSE-xfce: GTK 3 widget styles shared by light and dark
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Colours come from colors-light.css / colors-dark.css. Shapes follow
+ * libadwaita 1.10: translucent buttons, 9px radius, pill-shaped switches,
+ * scales and scrollbars. Most rules are repeated for :backdrop because
+ * GTK's Adwaita restyles widgets in unfocused windows.
+ */
+
+/* ---------------------------------------------------------------- base */
+
+window.background,
+.background {
+  background-color: @window_bg_color;
+  color: @window_fg_color;
+}
+
+.view,
+iconview,
+textview text,
+treeview.view,
+list,
+.content-view {
+  background-color: @view_bg_color;
+  color: @view_fg_color;
+}
+
+.view:backdrop,
+textview text:backdrop,
+treeview.view:backdrop,
+list:backdrop {
+  background-color: @view_bg_color;
+  color: @view_fg_color;
+}
+
+*:disabled,
+*:disabled:backdrop {
+  color: alpha(currentColor, 0.5);
+}
+
+label:disabled,
+label:disabled:backdrop {
+  color: alpha(@window_fg_color, 0.5);
+}
+
+separator {
+  background-color: alpha(currentColor, 0.15);
+}
+
+/* Links (label links and link buttons), all states */
+*:link,
+*:link:visited,
+*:link:hover,
+*:link:active,
+*:link:backdrop,
+*:link:visited:backdrop,
+button:link > label,
+button:visited > label,
+button:link > label:visited,
+button:visited > label:visited,
+button:link > label:hover,
+button:visited > label:hover,
+button:link > label:active,
+button:visited > label:active,
+button:link > label:backdrop,
+button:visited > label:backdrop,
+button:link,
+button:visited {
+  color: @accent_color;
+}
+
+/* Text selection */
+entry selection,
+textview text selection,
+label selection,
+.view text selection,
+spinbutton selection,
+entry selection:focus,
+textview text selection:focus,
+label selection:focus {
+  background-color: @selected_bg_color;
+  color: @selected_fg_color;
+}
+
+/* Selected rows and icons */
+.view:selected,
+.view:selected:focus,
+iconview:selected,
+iconview:selected:focus,
+treeview.view:selected,
+treeview.view:selected:focus,
+treeview.view:selected:backdrop,
+row:selected,
+row:selected:backdrop,
+flowboxchild:selected {
+  background-color: @selected_bg_color;
+  color: @selected_fg_color;
+}
+
+treeview.view:selected:backdrop,
+iconview:selected:backdrop {
+  background-color: @selected_bg_color;
+}
+
+/* Rubber-band selection (Thunar, file chooser, desktop).
+ * ExoIconView and XfdesktopIconView add .rubberband to the view node itself,
+ * so these selectors must outrank .view:backdrop, treeview.view and
+ * XfdesktopIconView.view, or the box is painted with the opaque view colour. */
+.rubberband,
+.view.rubberband,
+.view.rubberband:backdrop,
+iconview.view.rubberband:backdrop,
+treeview.view.rubberband:backdrop,
+XfdesktopIconView.view.rubberband,
+XfdesktopIconView.view.rubberband:backdrop,
+rubberband,
+treeview.view rubberband,
+iconview rubberband,
+flowbox rubberband {
+  border: 1px solid @focus_ring_color;
+  background-color: alpha(@selected_bg_color, 0.4);
+}
+
+/* ---------------------------------------------- window decorations, CSD */
+
+decoration {
+  border-radius: 15px 15px 0 0;
+  box-shadow: 0 0 14px 5px rgba(0, 0, 0, 0.15), 0 0 5px 2px rgba(0, 0, 0, 0.1),
+              0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+decoration:backdrop {
+  box-shadow: 0 0 14px 5px transparent, 0 0 10px 5px rgba(0, 0, 0, 0.08),
+              0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.maximized decoration,
+.fullscreen decoration,
+.tiled decoration,
+.tiled-top decoration,
+.tiled-left decoration,
+.tiled-right decoration,
+.tiled-bottom decoration {
+  border-radius: 0;
+}
+
+.ssd decoration {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.popup decoration {
+  box-shadow: none;
+}
+
+.csd.popup decoration {
+  border-radius: 12px;
+  box-shadow: 0 1px 5px 1px rgba(0, 0, 0, 0.09), 0 2px 14px 3px rgba(0, 0, 0, 0.05),
+              0 0 0 1px rgba(0, 0, 0, 0.14);
+}
+
+tooltip.csd decoration,
+tooltip decoration {
+  border-radius: 9px;
+  box-shadow: none;
+}
+
+/* ----------------------------------------------------------- headerbar */
+
+headerbar,
+.titlebar:not(headerbar) {
+  min-height: 46px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 0;
+  background-color: @headerbar_bg_color;
+  background-image: none;
+  color: @headerbar_fg_color;
+  box-shadow: inset 0 -1px @headerbar_shade_color;
+}
+
+headerbar:backdrop,
+.titlebar:backdrop:not(headerbar) {
+  border: none;
+  background-color: @headerbar_backdrop_color;
+  background-image: none;
+  color: alpha(@headerbar_fg_color, 0.5);
+  box-shadow: inset 0 -1px @headerbar_shade_color;
+}
+
+.csd headerbar.titlebar,
+.csd .titlebar,
+window.csd > .titlebar:not(headerbar) {
+  border-radius: 15px 15px 0 0;
+}
+
+.maximized headerbar.titlebar,
+.maximized .titlebar,
+.fullscreen headerbar.titlebar,
+.tiled headerbar.titlebar,
+.tiled-top headerbar.titlebar,
+.tiled-left headerbar.titlebar,
+.tiled-right headerbar.titlebar,
+.tiled-bottom headerbar.titlebar {
+  border-radius: 0;
+}
+
+headerbar.titlebar headerbar:not(.titlebar) {
+  background: none;
+  box-shadow: none;
+}
+
+headerbar .title,
+.titlebar .title {
+  font-weight: bold;
+}
+
+headerbar entry,
+headerbar spinbutton,
+headerbar button,
+headerbar menubutton {
+  margin-top: 6px;
+  margin-bottom: 6px;
+}
+
+/* Window controls: round, faint background circle */
+headerbar button.titlebutton,
+.titlebar button.titlebutton,
+headerbar.default-decoration button.titlebutton,
+.default-decoration.titlebar:not(headerbar) button.titlebutton {
+  min-width: 24px;
+  min-height: 24px;
+  margin: 0 3px;
+  padding: 0;
+  border: none;
+  border-radius: 100%;
+  background-color: alpha(currentColor, 0.1);
+  background-image: none;
+  box-shadow: none;
+  color: @headerbar_fg_color;
+}
+
+headerbar button.titlebutton:hover,
+.titlebar button.titlebutton:hover {
+  background-color: alpha(currentColor, 0.15);
+}
+
+headerbar button.titlebutton:active,
+.titlebar button.titlebutton:active {
+  background-color: alpha(currentColor, 0.3);
+}
+
+headerbar button.titlebutton:backdrop,
+.titlebar button.titlebutton:backdrop {
+  background-color: alpha(currentColor, 0.1);
+  color: alpha(@headerbar_fg_color, 0.5);
+}
+
+/* -------------------------------------------------------------- buttons */
+
+button,
+button:backdrop {
+  min-height: 24px;
+  min-width: 16px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 9px;
+  background-color: alpha(currentColor, 0.1);
+  background-image: none;
+  color: @window_fg_color;
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  outline-color: @focus_ring_color;
+  outline-style: solid;
+  outline-width: 2px;
+  outline-offset: -2px;
+}
+
+button label,
+button.text-button,
+button.combo {
+  font-weight: bold;
+}
+
+button.image-button {
+  min-width: 24px;
+  padding: 5px;
+}
+
+button:hover,
+button:hover:backdrop {
+  background-color: alpha(currentColor, 0.15);
+  background-image: none;
+  box-shadow: none;
+}
+
+button:active,
+button:checked,
+button:active:backdrop,
+button:checked:backdrop {
+  background-color: alpha(currentColor, 0.3);
+  background-image: none;
+  box-shadow: none;
+  color: @window_fg_color;
+}
+
+button:checked:hover {
+  background-color: alpha(currentColor, 0.35);
+}
+
+button:disabled,
+button:disabled:backdrop,
+button:checked:disabled {
+  background-color: alpha(currentColor, 0.1);
+  background-image: none;
+  box-shadow: none;
+  opacity: 0.5;
+}
+
+/* Flat buttons, and buttons in headerbars, toolbars, the panel */
+button.flat,
+button.flat:backdrop,
+button.sidebar-button,
+headerbar button:not(.suggested-action):not(.destructive-action):not(.titlebutton),
+headerbar button:not(.suggested-action):not(.destructive-action):not(.titlebutton):backdrop,
+toolbar button,
+toolbar button:backdrop,
+notebook > header > tabs > arrow,
+popover button.flat,
+.xfce4-panel button,
+.xfce4-panel button:backdrop {
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+button.flat:hover,
+button.sidebar-button:hover,
+headerbar button:not(.suggested-action):not(.destructive-action):not(.titlebutton):hover,
+toolbar button:hover,
+notebook > header > tabs > arrow:hover,
+.xfce4-panel button:hover {
+  background-color: alpha(currentColor, 0.07);
+}
+
+button.flat:active,
+button.flat:checked,
+headerbar button:not(.suggested-action):not(.destructive-action):not(.titlebutton):active,
+headerbar button:not(.suggested-action):not(.destructive-action):not(.titlebutton):checked,
+toolbar button:active,
+toolbar button:checked,
+.xfce4-panel button:active,
+.xfce4-panel button:checked {
+  background-color: alpha(currentColor, 0.16);
+}
+
+button.flat:disabled,
+headerbar button:disabled,
+toolbar button:disabled {
+  background-color: transparent;
+}
+
+headerbar button,
+headerbar button:backdrop {
+  color: @headerbar_fg_color;
+}
+
+headerbar button:backdrop {
+  color: alpha(@headerbar_fg_color, 0.5);
+}
+
+/* Coloured actions */
+button.suggested-action,
+button.suggested-action:backdrop,
+headerbar button.suggested-action,
+headerbar button.suggested-action:backdrop {
+  background-color: @accent_bg_color;
+  background-image: none;
+  color: @accent_fg_color;
+  box-shadow: none;
+}
+
+button.suggested-action:hover {
+  background-color: mix(@accent_bg_color, @accent_fg_color, 0.1);
+}
+
+button.suggested-action:active,
+button.suggested-action:checked {
+  background-color: mix(@accent_bg_color, black, 0.2);
+  color: @accent_fg_color;
+}
+
+button.destructive-action,
+button.destructive-action:backdrop,
+headerbar button.destructive-action {
+  background-color: alpha(@destructive_bg_color, 0.15);
+  background-image: none;
+  color: @destructive_color;
+  box-shadow: none;
+}
+
+button.destructive-action:hover {
+  background-color: alpha(@destructive_bg_color, 0.22);
+}
+
+button.destructive-action:active,
+button.destructive-action:checked {
+  background-color: alpha(@destructive_bg_color, 0.35);
+  color: @destructive_color;
+}
+
+button.circular {
+  border-radius: 9999px;
+}
+
+/* Linked groups: square inner corners, thin gaps */
+.linked:not(.vertical) > button:not(:last-child),
+.linked:not(.vertical) > entry:not(:last-child),
+.linked:not(.vertical) > combobox:not(:last-child) > box > button.combo {
+  margin-right: 1px;
+}
+
+.linked:not(.vertical) > combobox:first-child > box > button.combo,
+combobox.linked button:nth-child(2):dir(rtl),
+.linked:not(.vertical) > spinbutton:first-child:not(.vertical),
+.linked:not(.vertical) > entry:first-child,
+.linked:not(.vertical) > button:first-child {
+  border-top-left-radius: 9px;
+  border-bottom-left-radius: 9px;
+}
+
+.linked:not(.vertical) > combobox:last-child > box > button.combo,
+combobox.linked button:nth-child(2):dir(ltr),
+.linked:not(.vertical) > spinbutton:last-child:not(.vertical),
+.linked:not(.vertical) > entry:last-child,
+.linked:not(.vertical) > button:last-child {
+  border-top-right-radius: 9px;
+  border-bottom-right-radius: 9px;
+}
+
+.linked:not(.vertical) > combobox:only-child > box > button.combo,
+.linked:not(.vertical) > entry:only-child,
+.linked:not(.vertical) > button:only-child {
+  border-radius: 9px;
+}
+
+.linked.vertical > button:not(:last-child),
+.linked.vertical > entry:not(:last-child) {
+  margin-bottom: 1px;
+}
+
+/* -------------------------------------------------------------- entries */
+
+entry,
+entry:backdrop,
+spinbutton:not(.vertical),
+spinbutton:not(.vertical):backdrop {
+  min-height: 34px;
+  padding-left: 9px;
+  padding-right: 9px;
+  border: none;
+  border-radius: 9px;
+  background-color: alpha(currentColor, 0.1);
+  background-image: none;
+  color: @window_fg_color;
+  box-shadow: none;
+}
+
+entry:focus,
+spinbutton:not(.vertical):focus {
+  box-shadow: inset 0 0 0 2px @focus_ring_color;
+}
+
+entry:disabled,
+entry:disabled:backdrop,
+spinbutton:not(.vertical):disabled {
+  background-color: alpha(currentColor, 0.1);
+  opacity: 0.5;
+}
+
+entry.flat,
+entry.flat:focus,
+entry.flat:backdrop {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+entry progress {
+  border-bottom: 2px solid @accent_bg_color;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+spinbutton:not(.vertical) {
+  padding-right: 0;
+}
+
+spinbutton:not(.vertical) entry,
+spinbutton:not(.vertical) entry:backdrop {
+  min-height: 0;
+  padding: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+spinbutton:not(.vertical) button,
+spinbutton:not(.vertical) button:backdrop {
+  min-width: 34px;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: none;
+  color: @window_fg_color;
+  box-shadow: inset 1px 0 alpha(currentColor, 0.1);
+}
+
+spinbutton:not(.vertical) button:hover {
+  background-color: alpha(currentColor, 0.07);
+}
+
+spinbutton:not(.vertical) button:active {
+  background-color: alpha(currentColor, 0.16);
+}
+
+spinbutton:not(.vertical) button:disabled {
+  opacity: 0.3;
+}
+
+spinbutton:not(.vertical) button:dir(ltr):last-child {
+  border-radius: 0 9px 9px 0;
+}
+
+spinbutton:not(.vertical) button:dir(rtl):first-child {
+  border-radius: 9px 0 0 9px;
+}
+
+/* Combo boxes */
+combobox button.combo,
+combobox button.combo:backdrop {
+  padding: 5px 10px;
+}
+
+/* ------------------------------------------------- check, radio, switch */
+
+check,
+radio,
+check:backdrop,
+radio:backdrop,
+treeview.view check,
+treeview.view radio,
+menu menuitem check,
+menu menuitem radio {
+  min-width: 14px;
+  min-height: 14px;
+  margin: 0 4px;
+  padding: 1px;
+  border: none;
+  background-color: transparent;
+  background-image: none;
+  color: @window_fg_color;
+  box-shadow: inset 0 0 0 2px alpha(currentColor, 0.15);
+  -gtk-icon-shadow: none;
+}
+
+check:hover:not(:checked):not(:indeterminate),
+radio:hover:not(:checked):not(:indeterminate) {
+  box-shadow: inset 0 0 0 2px alpha(currentColor, 0.3);
+}
+
+check {
+  border-radius: 6px;
+}
+
+radio {
+  border-radius: 100%;
+}
+
+check:checked,
+check:indeterminate,
+radio:checked,
+radio:indeterminate,
+check:checked:backdrop,
+check:indeterminate:backdrop,
+radio:checked:backdrop,
+radio:indeterminate:backdrop,
+treeview.view check:checked,
+treeview.view radio:checked,
+treeview.view check:checked:selected,
+treeview.view radio:checked:selected {
+  background-color: @accent_bg_color;
+  background-image: none;
+  color: @accent_fg_color;
+  box-shadow: none;
+}
+
+check:disabled,
+radio:disabled {
+  opacity: 0.5;
+}
+
+switch,
+switch:backdrop {
+  padding: 3px;
+  border: none;
+  border-radius: 14px;
+  background-color: alpha(@window_fg_color, 0.15);
+  background-image: none;
+  color: transparent;
+  box-shadow: none;
+  text-shadow: none;
+  font-size: 0;
+}
+
+switch:hover {
+  background-color: alpha(@window_fg_color, 0.2);
+}
+
+switch:checked,
+switch:checked:backdrop {
+  background-color: @accent_bg_color;
+  color: transparent;
+}
+
+switch slider,
+switch slider:backdrop,
+switch:checked slider,
+switch:hover slider,
+switch:disabled slider {
+  min-width: 20px;
+  min-height: 20px;
+  margin: 0;
+  border: none;
+  border-radius: 100%;
+  background-color: @slider_bg_color;
+  background-image: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 6, 0.2);
+}
+
+switch:disabled {
+  opacity: 0.5;
+}
+
+switch image {
+  color: transparent;
+  -gtk-icon-source: none;
+}
+
+/* ---------------------------------------------- scale, progress, level */
+
+scale trough,
+scale trough:backdrop,
+progressbar trough,
+progressbar trough:backdrop,
+levelbar trough,
+levelbar trough:backdrop {
+  border: none;
+  border-radius: 99px;
+  background-color: alpha(currentColor, 0.15);
+  background-image: none;
+  box-shadow: none;
+}
+
+scale trough {
+  min-height: 4px;
+  min-width: 4px;
+}
+
+scale highlight,
+scale highlight:backdrop,
+progressbar progress,
+progressbar progress:backdrop {
+  border: none;
+  border-radius: 99px;
+  background-color: @accent_bg_color;
+  background-image: none;
+  box-shadow: none;
+}
+
+scale fill {
+  background-color: alpha(currentColor, 0.1);
+  border: none;
+}
+
+scale slider,
+scale slider:backdrop,
+scale slider:disabled {
+  min-width: 20px;
+  min-height: 20px;
+  margin: -8px;
+  border: none;
+  border-radius: 100%;
+  background-color: @slider_bg_color;
+  background-image: none;
+  box-shadow: 0 1px 3px 1px rgba(0, 0, 6, 0.15), 0 0 0 1px rgba(0, 0, 6, 0.07);
+}
+
+scale slider:hover {
+  background-color: mix(@slider_bg_color, black, 0.08);
+}
+
+progressbar.horizontal trough,
+progressbar.horizontal progress {
+  min-height: 6px;
+}
+
+progressbar.vertical trough,
+progressbar.vertical progress {
+  min-width: 6px;
+}
+
+progressbar.osd trough {
+  min-height: 3px;
+}
+
+levelbar block {
+  border: none;
+  border-radius: 99px;
+  background-image: none;
+  box-shadow: none;
+}
+
+levelbar block.filled,
+levelbar block.high,
+levelbar block.full {
+  background-color: @accent_bg_color;
+}
+
+levelbar block.low {
+  background-color: @warning_bg_color;
+}
+
+levelbar block.empty {
+  background-color: transparent;
+}
+
+/* ------------------------------------------------------------- notebook */
+
+notebook > header,
+notebook > header:backdrop {
+  border: none;
+  background-color: @window_bg_color;
+  background-image: none;
+  box-shadow: inset 0 -1px @headerbar_shade_color;
+}
+
+notebook > header.bottom { box-shadow: inset 0 1px @headerbar_shade_color; }
+notebook > header.left { box-shadow: inset -1px 0 @headerbar_shade_color; }
+notebook > header.right { box-shadow: inset 1px 0 @headerbar_shade_color; }
+
+notebook > header > tabs > tab,
+notebook > header > tabs > tab:backdrop {
+  min-height: 30px;
+  min-width: 30px;
+  padding: 3px 12px;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: none;
+  color: alpha(@window_fg_color, 0.75);
+  box-shadow: none;
+  outline-offset: -4px;
+}
+
+notebook > header > tabs > tab:hover {
+  background-color: alpha(currentColor, 0.07);
+  box-shadow: none;
+}
+
+notebook > header > tabs > tab:checked,
+notebook > header > tabs > tab:checked:backdrop {
+  color: @window_fg_color;
+}
+
+notebook > header.top > tabs > tab:checked,
+notebook > header.top > tabs > tab:checked:hover { box-shadow: inset 0 -3px @accent_bg_color; }
+notebook > header.bottom > tabs > tab:checked,
+notebook > header.bottom > tabs > tab:checked:hover { box-shadow: inset 0 3px @accent_bg_color; }
+notebook > header.left > tabs > tab:checked,
+notebook > header.left > tabs > tab:checked:hover { box-shadow: inset -3px 0 @accent_bg_color; }
+notebook > header.right > tabs > tab:checked,
+notebook > header.right > tabs > tab:checked:hover { box-shadow: inset 3px 0 @accent_bg_color; }
+
+notebook > header > tabs > tab button.flat {
+  min-width: 20px;
+  min-height: 20px;
+  padding: 0;
+  border-radius: 100%;
+}
+
+notebook > stack:not(:only-child),
+notebook > stack:not(:only-child):backdrop {
+  background-color: @view_bg_color;
+}
+
+/* ------------------------------------------------------- sidebar, lists */
+
+.sidebar,
+.sidebar:backdrop,
+placessidebar,
+placessidebar list,
+stacksidebar,
+stacksidebar list {
+  border: none;
+  background-color: @sidebar_bg_color;
+}
+
+.sidebar:backdrop,
+placessidebar:backdrop,
+placessidebar list:backdrop {
+  background-color: @sidebar_backdrop_color;
+}
+
+.sidebar list,
+.sidebar list:backdrop {
+  background-color: transparent;
+}
+
+.sidebar:not(separator):dir(ltr),
+.sidebar:not(separator).left {
+  border-right: 1px solid @sidebar_border_color;
+  border-left-style: none;
+}
+
+.sidebar:not(separator):dir(rtl),
+.sidebar:not(separator).right {
+  border-left: 1px solid @sidebar_border_color;
+  border-right-style: none;
+}
+
+placessidebar row,
+stacksidebar row {
+  min-height: 36px;
+  margin: 0 6px 2px;
+  padding: 0;
+  border-radius: 9px;
+}
+
+placessidebar row:hover,
+stacksidebar row:hover {
+  background-color: alpha(currentColor, 0.07);
+}
+
+placessidebar row:selected,
+placessidebar row:selected:backdrop,
+stacksidebar row:selected,
+stacksidebar row:selected:backdrop {
+  background-color: alpha(currentColor, 0.1);
+  color: @window_fg_color;
+}
+
+placessidebar row:selected label,
+placessidebar row:selected image {
+  color: @window_fg_color;
+}
+
+row.activatable:hover {
+  background-color: alpha(currentColor, 0.04);
+}
+
+row.activatable:active {
+  background-color: alpha(currentColor, 0.08);
+}
+
+list.boxed-list,
+list.content {
+  border-radius: 12px;
+  background-color: @card_bg_color;
+  box-shadow: 0 0 0 1px @card_shade_color, 0 1px 2px rgba(0, 0, 6, 0.05);
+}
+
+/* Tree views (Thunar list view, settings dialogs) */
+treeview.view header button,
+treeview.view header button:backdrop {
+  padding: 2px 6px;
+  border: none;
+  border-radius: 0;
+  background-color: @view_bg_color;
+  background-image: none;
+  color: alpha(@view_fg_color, 0.7);
+  box-shadow: inset -1px -1px alpha(currentColor, 0.1);
+  font-weight: bold;
+}
+
+treeview.view header button:hover {
+  background-color: mix(@view_bg_color, @view_fg_color, 0.05);
+  color: @view_fg_color;
+}
+
+treeview.view:hover:not(:selected) {
+  background-color: mix(@view_bg_color, @view_fg_color, 0.04);
+}
+
+frame > border,
+scrolledwindow.frame,
+.frame {
+  border: 1px solid alpha(currentColor, 0.15);
+  border-radius: 0;
+}
+
+/* Path bar (file chooser, Thunar) */
+.path-bar button,
+.path-bar button:backdrop {
+  padding: 5px 8px;
+}
+
+/* --------------------------------------------------------- popovers, menus */
+
+popover.background,
+popover.background:backdrop {
+  padding: 6px;
+  border: none;
+  border-radius: 15px;
+  background-color: @popover_bg_color;
+  background-image: none;
+  color: @popover_fg_color;
+  box-shadow: 0 1px 5px 1px rgba(0, 0, 0, 0.09), 0 2px 14px 3px rgba(0, 0, 0, 0.05),
+              0 0 0 1px rgba(0, 0, 6, 0.14);
+}
+
+popover.background modelbutton.flat,
+popover.background .menuitem.button.flat {
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 9px;
+}
+
+popover.background modelbutton.flat:hover,
+popover.background .menuitem.button.flat:hover {
+  background-color: alpha(currentColor, 0.07);
+  color: @popover_fg_color;
+}
+
+menu,
+.menu,
+.context-menu,
+menu:backdrop,
+.menu:backdrop,
+.context-menu:backdrop {
+  margin: 0;
+  padding: 6px;
+  border: none;
+  background-color: @popover_bg_color;
+  color: @popover_fg_color;
+}
+
+.csd menu,
+.csd .menu,
+.csd .context-menu {
+  border-radius: 12px;
+}
+
+menu menuitem,
+.menu menuitem,
+.context-menu menuitem {
+  min-height: 30px;
+  min-width: 40px;
+  padding: 0 12px;
+  border-radius: 6px;
+  text-shadow: none;
+}
+
+menu menuitem:hover,
+.menu menuitem:hover,
+.context-menu menuitem:hover {
+  background-color: alpha(@popover_fg_color, 0.07);
+  color: @popover_fg_color;
+}
+
+menu menuitem:disabled,
+.menu menuitem:disabled {
+  color: alpha(@popover_fg_color, 0.5);
+}
+
+menu menuitem accelerator {
+  color: alpha(currentColor, 0.55);
+}
+
+menu separator,
+.menu separator {
+  margin: 6px 0;
+  background-color: alpha(@popover_fg_color, 0.1);
+}
+
+menu > arrow {
+  border: none;
+  background-color: @popover_bg_color;
+  color: @popover_fg_color;
+}
+
+menubar,
+.menubar,
+menubar:backdrop,
+.menubar:backdrop {
+  padding: 0 4px;
+  background-color: @window_bg_color;
+  background-image: none;
+  box-shadow: inset 0 -1px @shade_color;
+}
+
+menubar > menuitem,
+.menubar > menuitem {
+  min-height: 16px;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+menubar > menuitem:hover,
+.menubar > menuitem:hover {
+  background-color: alpha(currentColor, 0.1);
+  color: @window_fg_color;
+  box-shadow: none;
+}
+
+tooltip,
+tooltip.background,
+.tooltip {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 9px;
+  background-color: rgba(0, 0, 6, 0.8);
+  background-image: none;
+  color: #ffffff;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+tooltip * {
+  color: #ffffff;
+}
+
+/* ------------------------------------------------------------ scrollbars */
+
+scrollbar,
+scrollbar:backdrop {
+  border: none;
+  background-color: transparent;
+  background-image: none;
+}
+
+scrollbar slider,
+scrollbar slider:backdrop {
+  min-width: 8px;
+  min-height: 8px;
+  margin: 3px;
+  border: none;
+  border-radius: 99px;
+  background-color: alpha(@window_fg_color, 0.2);
+}
+
+scrollbar slider:hover {
+  background-color: alpha(@window_fg_color, 0.4);
+}
+
+scrollbar slider:active {
+  background-color: alpha(@window_fg_color, 0.6);
+}
+
+scrollbar.overlay-indicator:not(.dragging):not(.hovering) slider {
+  min-width: 3px;
+  min-height: 3px;
+  margin: 2px;
+  background-color: alpha(@window_fg_color, 0.4);
+}
+
+scrollbar.overlay-indicator:not(.dragging):not(.hovering) {
+  background-color: transparent;
+}
+
+/* ---------------------------------------------------------------- Xfce */
+
+/* Panel: follow the window colours, flat buttons (set above) */
+.xfce4-panel.background,
+#XfcePanelWindow {
+  background-color: @window_bg_color;
+  color: @window_fg_color;
+}
+
+/* Pill-shaped buttons like GNOME Shell's top bar, inset from the panel
+   edges so the rounded highlight is visible (task list, workspace pager,
+   launchers) */
+.xfce4-panel button,
+.xfce4-panel button:backdrop {
+  margin: 3px 1px;
+  border-radius: 9999px;
+}
+
+/* xfce4-panel forces "padding: 0" on its buttons with a higher priority
+   than any theme, so space text-only buttons (workspace pager in buttons
+   mode) through their label instead. */
+.xfce4-panel button > label {
+  padding: 0 10px;
+}
+
+/* Icon + label buttons (task list, Menu): keep both clear of the rounded
+   ends. Icon-only buttons (PulseAudio, Power Manager…) stay round. */
+.xfce4-panel button > box > image:first-child:not(:only-child) {
+  margin-left: 8px;
+}
+
+.xfce4-panel button > box > label:last-child:not(:only-child) {
+  padding-right: 10px;
+}
+
+/* Whisker menu */
+/* Whisker menu: one surface in the window colour (#222226 in dark) */
+#whiskermenu-window,
+#whiskermenu-window:backdrop {
+  background-color: @window_bg_color;
+  color: @window_fg_color;
+}
+
+#whiskermenu-window .view,
+#whiskermenu-window iconview,
+#whiskermenu-window treeview.view,
+#whiskermenu-window scrolledwindow,
+#whiskermenu-window viewport,
+#whiskermenu-window .view:backdrop,
+#whiskermenu-window treeview.view:backdrop {
+  background-color: transparent;
+}
+
+/* ...but keep selected items (keyboard focus, hover) highlighted */
+#whiskermenu-window .view:selected,
+#whiskermenu-window .view:selected:focus,
+#whiskermenu-window .view:selected:backdrop,
+#whiskermenu-window iconview:selected,
+#whiskermenu-window iconview:selected:focus,
+#whiskermenu-window treeview.view:selected,
+#whiskermenu-window treeview.view:selected:focus,
+#whiskermenu-window treeview.view:selected:backdrop {
+  border-radius: 9px;
+  background-color: @selected_bg_color;
+  color: @selected_fg_color;
+}
+
+#whiskermenu-window button.radio,
+#whiskermenu-window button {
+  border-radius: 9px;
+}
+
+/* Thunar: location bar and side pane */
+.thunar .sidebar,
+.thunar .shortcuts-pane,
+.thunar .standard-view {
+  border: none;
+}
+
+/* Desktop icon labels */
+XfdesktopIconView.view {
+  background-color: transparent;
+  color: #ffffff;
+}
+
+XfdesktopIconView.view:active,
+XfdesktopIconView.view:selected {
+  background-color: alpha(@accent_bg_color, 0.6);
+  border-radius: 6px;
+}
+
+/* Notifications (xfce4-notifyd) */
+#XfceNotifyWindow {
+  border-radius: 12px;
+  background-color: @popover_bg_color;
+  color: @popover_fg_color;
+}
+
+/* Combo box with entry: entry on the left of the linked arrow button */
+combobox entry.combo:dir(ltr),
+combobox box.linked > entry:dir(ltr) {
+  border-radius: 9px 0 0 9px;
+}
+
+/* Tree views used as sidebars (Thunar's side pane) */
+.sidebar treeview.view,
+.sidebar .view,
+.shortcuts-pane treeview.view {
+  background-color: @sidebar_bg_color;
+  color: @window_fg_color;
+}
+
+.sidebar treeview.view:backdrop,
+.sidebar .view:backdrop,
+.shortcuts-pane treeview.view:backdrop {
+  background-color: @sidebar_backdrop_color;
+}
+
+.sidebar treeview.view:selected,
+.sidebar treeview.view:selected:focus,
+.sidebar treeview.view:selected:backdrop,
+.shortcuts-pane treeview.view:selected,
+.shortcuts-pane treeview.view:selected:focus {
+  background-color: mix(@sidebar_bg_color, @window_fg_color, 0.1);
+  color: @window_fg_color;
+}
+
+.sidebar treeview.view:hover:not(:selected),
+.shortcuts-pane treeview.view:hover:not(:selected) {
+  background-color: mix(@sidebar_bg_color, @window_fg_color, 0.05);
+}
+
+/* Progress bars drawn inside tree views (Thunar's disk usage) */
+treeview.view.progressbar,
+treeview.view.progressbar:selected,
+treeview.view.progressbar:backdrop {
+  border: none;
+  border-radius: 99px;
+  background-color: @accent_bg_color;
+  background-image: none;
+  color: @accent_fg_color;
+  box-shadow: none;
+}
+
+treeview.view.trough,
+treeview.view.trough:selected,
+treeview.view.trough:backdrop {
+  border: none;
+  border-radius: 99px;
+  background-color: alpha(@window_fg_color, 0.15);
+  background-image: none;
+  box-shadow: none;
+}
+
+/* Toolbars and the small toolbar under lists (e.g. "Add" in Appearance) */
+toolbar,
+.inline-toolbar,
+searchbar > revealer > box,
+.location-bar,
+toolbar:backdrop,
+.inline-toolbar:backdrop,
+searchbar > revealer > box:backdrop,
+.location-bar:backdrop {
+  background-color: @window_bg_color;
+  background-image: none;
+  box-shadow: none;
+}
+
+.inline-toolbar,
+.inline-toolbar:backdrop {
+  padding: 6px;
+  border-style: solid;
+  border-width: 0 1px 1px;
+  border-color: alpha(@window_fg_color, 0.15);
+  border-radius: 0;
+}
+
+/* Buttons there are regular buttons, not flat */
+.inline-toolbar toolbutton > button,
+.inline-toolbar toolbutton > button:backdrop {
+  border: none;
+  border-radius: 9px;
+  background-color: alpha(currentColor, 0.1);
+  background-image: none;
+  color: @window_fg_color;
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+}
+
+.inline-toolbar toolbutton > button:hover {
+  background-color: alpha(currentColor, 0.15);
+  background-image: none;
+}
+
+.inline-toolbar toolbutton > button:active,
+.inline-toolbar toolbutton > button:checked,
+.inline-toolbar toolbutton > button:backdrop:active,
+.inline-toolbar toolbutton > button:backdrop:checked {
+  background-color: alpha(currentColor, 0.3);
+  background-image: none;
+  box-shadow: none;
+}
+
+.inline-toolbar toolbutton > button:disabled,
+.inline-toolbar toolbutton > button:backdrop:disabled {
+  background-color: alpha(currentColor, 0.1);
+  background-image: none;
+  opacity: 0.5;
+}

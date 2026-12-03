@@ -1,0 +1,60 @@
+/* Adwaita-openSUSE-xfce: GTK 3, dark colours (libadwaita 1.10 palette)
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+@define-color window_bg_color #222226;
+@define-color window_fg_color #ffffff;
+@define-color view_bg_color #1d1d20;
+@define-color view_fg_color #ffffff;
+@define-color headerbar_bg_color #222226;
+@define-color headerbar_backdrop_color #222226;
+@define-color headerbar_fg_color #ffffff;
+@define-color headerbar_shade_color rgba(0, 0, 6, 0.36);
+@define-color sidebar_bg_color #2e2e32;
+@define-color sidebar_backdrop_color #28282c;
+@define-color sidebar_border_color rgba(0, 0, 6, 0.36);
+@define-color popover_bg_color #36363a;
+@define-color popover_fg_color #ffffff;
+@define-color card_bg_color rgba(255, 255, 255, 0.08);
+@define-color card_shade_color rgba(0, 0, 6, 0.36);
+@define-color shade_color rgba(0, 0, 6, 0.25);
+@define-color border_color rgba(255, 255, 255, 0.15);
+@define-color slider_bg_color #e8e8e9;
+
+@define-color accent_bg_color #3584e4;
+@define-color accent_fg_color #ffffff;
+@define-color accent_color #81d0ff;
+@define-color destructive_bg_color #c01c28;
+@define-color destructive_fg_color #ffffff;
+@define-color destructive_color #ff938c;
+@define-color success_bg_color #26a269;
+@define-color success_color #78e9ab;
+@define-color warning_bg_color #cd9309;
+@define-color warning_color #ffc252;
+@define-color error_bg_color #c01c28;
+@define-color error_color #ff938c;
+
+/* Selected files/rows/text and focus rings: solid accent */
+@define-color selected_bg_color @accent_bg_color;
+@define-color selected_fg_color @accent_fg_color;
+@define-color focus_ring_color @accent_bg_color;
+
+/* Legacy names used by GTK 3 apps and Xfce */
+@define-color theme_bg_color @window_bg_color;
+@define-color theme_fg_color @window_fg_color;
+@define-color theme_base_color @view_bg_color;
+@define-color theme_text_color @view_fg_color;
+@define-color theme_selected_bg_color @accent_bg_color;
+@define-color theme_selected_fg_color @accent_fg_color;
+@define-color theme_unfocused_bg_color @window_bg_color;
+@define-color theme_unfocused_fg_color @window_fg_color;
+@define-color theme_unfocused_base_color @view_bg_color;
+@define-color theme_unfocused_text_color @view_fg_color;
+@define-color theme_unfocused_selected_bg_color @accent_bg_color;
+@define-color theme_unfocused_selected_fg_color @accent_fg_color;
+@define-color insensitive_bg_color @window_bg_color;
+@define-color insensitive_fg_color alpha(@window_fg_color, 0.5);
+@define-color insensitive_base_color @view_bg_color;
+@define-color borders @border_color;
+@define-color unfocused_borders @border_color;
+@define-color content_view_bg @view_bg_color;
+@define-color text_view_bg @view_bg_color;

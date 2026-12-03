@@ -1,0 +1,9 @@
+/* Adwaita-openSUSE-xfce: GTK 3, dark
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Builds on GTK's own built-in Adwaita theme (loaded from GTK at runtime,
+ * not shipped here) and restyles it with the libadwaita 1.10 look.
+ */
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
+@import url("colors-dark.css");
+@import url("common.css");

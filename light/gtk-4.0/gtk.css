@@ -1,0 +1,71 @@
+/* Adwaita-openSUSE-xfce: GTK 4, light colours
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Builds on GTK's own built-in theme (loaded from GTK at runtime, not
+ * shipped here) and restyles it with the libadwaita 1.10 palette.
+ */
+@import url("resource:///org/gtk/libgtk/theme/Default/Default-light.css");
+@import url("common.css");
+
+:root {
+  --window-bg: #fafafb;
+  --window-fg: rgb(0 0 6 / 80%);
+  --view-bg: #ffffff;
+  --view-fg: rgb(0 0 6 / 80%);
+  --headerbar-bg: #ffffff;
+  --headerbar-backdrop: #fafafb;
+  --headerbar-fg: rgb(0 0 6 / 80%);
+  --headerbar-shade: rgb(0 0 6 / 12%);
+  --sidebar-bg: #ebebed;
+  --sidebar-backdrop: #f2f2f4;
+  --sidebar-border: rgb(0 0 6 / 7%);
+  --popover-bg: #ffffff;
+  --popover-fg: rgb(0 0 6 / 80%);
+  --card-bg: #ffffff;
+  --card-shade: rgb(0 0 6 / 7%);
+  --shade: rgb(0 0 6 / 7%);
+  --border-opacity: 15%;
+  --slider-bg: #ffffff;
+
+  --selected-bg: color-mix(in srgb, var(--accent-bg) 25%, var(--view-bg));
+  --selected-fg: var(--view-fg);
+  --focus-ring: var(--accent-bg);
+  --accent-bg: #3584e4;
+  --accent-fg: #ffffff;
+  --accent: oklab(from var(--accent-bg) min(l, 0.5) a b);
+  --destructive-bg: #e01b24;
+  --destructive: oklab(from var(--destructive-bg) min(l, 0.5) a b);
+  --success-bg: #2ec27e;
+  --success: oklab(from var(--success-bg) min(l, 0.5) a b);
+  --warning-bg: #e5a50a;
+  --warning: oklab(from var(--warning-bg) min(l, 0.5) a b);
+  --error-bg: #e01b24;
+  --error: oklab(from var(--error-bg) min(l, 0.5) a b);
+}
+
+/* Named colours, for apps that use them in their own CSS */
+@define-color accent_bg_color #3584e4;
+@define-color accent_fg_color #ffffff;
+@define-color accent_color #3584e4;
+@define-color window_bg_color #fafafb;
+@define-color window_fg_color rgba(0, 0, 6, 0.8);
+@define-color view_bg_color #ffffff;
+@define-color view_fg_color rgba(0, 0, 6, 0.8);
+@define-color headerbar_bg_color #ffffff;
+@define-color headerbar_fg_color rgba(0, 0, 6, 0.8);
+@define-color popover_bg_color #ffffff;
+@define-color popover_fg_color rgba(0, 0, 6, 0.8);
+@define-color theme_bg_color #fafafb;
+@define-color theme_fg_color rgba(0, 0, 6, 0.8);
+@define-color theme_base_color #ffffff;
+@define-color theme_text_color rgba(0, 0, 6, 0.8);
+@define-color theme_selected_bg_color #3584e4;
+@define-color theme_selected_fg_color #ffffff;
+@define-color theme_unfocused_bg_color #fafafb;
+@define-color theme_unfocused_fg_color rgba(0, 0, 6, 0.8);
+@define-color theme_unfocused_base_color #ffffff;
+@define-color theme_unfocused_text_color rgba(0, 0, 6, 0.8);
+@define-color theme_unfocused_selected_bg_color #3584e4;
+@define-color theme_unfocused_selected_fg_color #ffffff;
+@define-color borders rgba(0, 0, 6, 0.15);
+@define-color unfocused_borders rgba(0, 0, 6, 0.15);
