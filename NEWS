@@ -1,0 +1,16 @@
+Version 0.1.0
+=============
+
+Initial release.
+
+- Libadwaita-style theme for the Xfce desktop, in light
+  (Adwaita-openSUSE-xfce) and dark (Adwaita-openSUSE-xfce-dark) variants
+- Xfwm4: window borders and titlebar buttons matching libadwaita 1.10,
+  generated at build time by xfwm4/render.py
+- GTK 3: Xfce panel, Thunar, settings, menus and other GTK 3 apps
+- GTK 4: plain GTK 4 apps
+- GTK 2: Murrine-based theme, also used by Qt apps with the gtk2 style
+- The light theme ships the dark CSS as gtk-dark.css for apps that
+  prefer dark
+- Built and installed with Meson
+- Licensed under GPL-3.0-or-later
