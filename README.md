@@ -124,11 +124,12 @@ GTK 3 loads GTK 3's built-in Adwaita at runtime and restyles it.
 `<variant>/gtk-3.0/colors-<variant>.css` sets the colours and
 `common/gtk-3.0/common.css` holds the widget rules (including Xfce panel and
 Thunar details). GTK 3 CSS has no `oklab()`, so the accent text colours are
-precomputed libadwaita values. Preview with `gtk3-widget-factory`.
+precomputed libadwaita values. Preview with `gtk3-widget-factory` (package
+`gtk3-devel`).
 
 GTK 4 works the same way with GTK's built-in theme: `<variant>/gtk-4.0/gtk.css`
-sets the colours and `common/gtk-4.0/common.css` holds the widget rules. Preview with
-`gtk4-widget-factory`.
+sets the colours and `common/gtk-4.0/common.css` holds the widget rules.
+Preview with `gtk4-widget-factory` (package `gtk4-devel-tools`).
 
 GTK 2 is drawn by the Murrine engine with gradients and gloss turned off.
 `<variant>/gtk-2.0/gtkrc` sets the colours (pre-blended, GTK 2 has no
