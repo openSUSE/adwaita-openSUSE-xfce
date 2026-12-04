@@ -2,7 +2,7 @@
 
 A libadwaita-style theme for the Xfce desktop on openSUSE, in light and dark variants.
 
-![Dark variant](screenshots/compare-dark.png)
+![Dark variant](screenshots/comparison.png)
 
 | Variant | Folder |
 |---|---|
