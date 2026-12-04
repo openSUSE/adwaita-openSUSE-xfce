@@ -1104,6 +1104,63 @@ scrollbar.overlay-indicator:not(.dragging):not(.hovering) {
   padding-right: 10px;
 }
 
+/* Icon-only plugin buttons: a round highlight. Their width depends on the
+   plugin (PulseAudio requests the full row width, Power Manager only its
+   icon), so the pill above would be stretched or squeezed. A radial
+   gradient sized to the shorter side draws the same circle in every
+   button, whatever its width. xfce4-notifyd 0.9 names its button
+   xfce4-notification-plugin, later versions xfce4-notification-button. */
+#pulseaudio-button:hover,
+#xfce4-power-manager-plugin:hover,
+#xfce4-notification-button:hover,
+#xfce4-notification-plugin:hover,
+#xfce4-clipman-plugin:hover,
+#tumbleweed-update-button:hover,
+#showdesktop-button:hover,
+#sn-button:hover {
+  background-color: transparent;
+  background-image: radial-gradient(circle closest-side,
+                                    alpha(currentColor, 0.07) 96%,
+                                    transparent 100%);
+}
+
+#pulseaudio-button:active,
+#pulseaudio-button:checked,
+#xfce4-power-manager-plugin:active,
+#xfce4-power-manager-plugin:checked,
+#xfce4-notification-button:active,
+#xfce4-notification-button:checked,
+#xfce4-notification-plugin:active,
+#xfce4-notification-plugin:checked,
+#xfce4-clipman-plugin:active,
+#xfce4-clipman-plugin:checked,
+#tumbleweed-update-button:active,
+#tumbleweed-update-button:checked,
+#showdesktop-button:active,
+#showdesktop-button:checked,
+#sn-button:active,
+#sn-button:checked {
+  background-color: transparent;
+  background-image: radial-gradient(circle closest-side,
+                                    alpha(currentColor, 0.16) 96%,
+                                    transparent 100%);
+}
+
+/* Full panel height (no vertical inset), so the circle is as large as the
+   row. min-width keeps narrow buttons (Power Manager is only as wide as
+   its icon) from shrinking the circle; 32px matches a 32px panel. */
+#pulseaudio-button,
+#xfce4-power-manager-plugin,
+#xfce4-notification-button,
+#xfce4-notification-plugin,
+#xfce4-clipman-plugin,
+#tumbleweed-update-button,
+#showdesktop-button,
+#sn-button {
+  margin: 0 1px;
+  min-width: 32px;
+}
+
 /* Whisker menu */
 /* Whisker menu: one surface in the window colour (#222226 in dark) */
 #whiskermenu-window,
