@@ -1104,6 +1104,58 @@ scrollbar.overlay-indicator:not(.dragging):not(.hovering) {
   padding-right: 10px;
 }
 
+/* Plugin buttons: a full-height round highlight. Plugins size their
+   buttons differently (PulseAudio requests the full row width, Power
+   Manager only its icon), so the pill above would be stretched or
+   squeezed; a radial gradient sized to the shorter side draws the same
+   circle whatever the width. min-width keeps narrow buttons from
+   shrinking it (32px matches a 32px panel). Every plugin gets the
+   panel-plugin class plus its module name as a class. */
+.xfce4-panel .panel-plugin button {
+  margin: 0 1px;
+  min-width: 32px;
+}
+
+.xfce4-panel .panel-plugin button:hover {
+  background-color: transparent;
+  background-image: radial-gradient(circle closest-side,
+                                    alpha(currentColor, 0.07) 96%,
+                                    transparent 100%);
+}
+
+.xfce4-panel .panel-plugin button:active,
+.xfce4-panel .panel-plugin button:checked {
+  background-color: transparent;
+  background-image: radial-gradient(circle closest-side,
+                                    alpha(currentColor, 0.16) 96%,
+                                    transparent 100%);
+}
+
+/* Plugins whose buttons show text keep the inset pill */
+.xfce4-panel .tasklist button,
+.xfce4-panel .whiskermenu button,
+.xfce4-panel .clock button {
+  margin: 3px 1px;
+  min-width: 0;
+}
+
+.xfce4-panel .tasklist button:hover,
+.xfce4-panel .whiskermenu button:hover,
+.xfce4-panel .clock button:hover {
+  background-image: none;
+  background-color: alpha(currentColor, 0.07);
+}
+
+.xfce4-panel .tasklist button:active,
+.xfce4-panel .tasklist button:checked,
+.xfce4-panel .whiskermenu button:active,
+.xfce4-panel .whiskermenu button:checked,
+.xfce4-panel .clock button:active,
+.xfce4-panel .clock button:checked {
+  background-image: none;
+  background-color: alpha(currentColor, 0.16);
+}
+
 /* Whisker menu */
 /* Whisker menu: one surface in the window colour (#222226 in dark) */
 #whiskermenu-window,
