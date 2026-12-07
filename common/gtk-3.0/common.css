@@ -1200,16 +1200,30 @@ scrollbar.overlay-indicator:not(.dragging):not(.hovering) {
   border: none;
 }
 
-/* Desktop icon labels */
-XfdesktopIconView.view {
+/* Desktop icon labels
+ * The desktop sits on the wallpaper, so labels look the same whether or
+ * not it has focus. Every state is listed explicitly to outrank the
+ * generic .view:backdrop / .view:selected:focus rules (ours and GTK's
+ * Adwaita), which would otherwise switch colours and the radius on focus
+ * changes. The label box is drawn by gtk_render_background/_frame/_focus,
+ * so both border-radius and -gtk-outline-radius apply. */
+XfdesktopIconView.view,
+XfdesktopIconView.view:focus,
+XfdesktopIconView.view:backdrop {
   background-color: transparent;
   color: #ffffff;
+  border-radius: 9px;
+  -gtk-outline-radius: 9px;
 }
 
 XfdesktopIconView.view:active,
-XfdesktopIconView.view:selected {
+XfdesktopIconView.view:selected,
+XfdesktopIconView.view:selected:focus,
+XfdesktopIconView.view:selected:backdrop {
   background-color: alpha(@accent_bg_color, 0.6);
-  border-radius: 6px;
+  color: #ffffff;
+  border-radius: 9px;
+  -gtk-outline-radius: 9px;
 }
 
 /* Notifications (xfce4-notifyd) */
