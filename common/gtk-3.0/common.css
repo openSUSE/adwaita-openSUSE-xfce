@@ -105,13 +105,16 @@ iconview:selected:backdrop {
 /* Rubber-band selection (Thunar, file chooser, desktop).
  * ExoIconView and XfdesktopIconView add .rubberband to the view node itself,
  * so these selectors must outrank .view:backdrop, treeview.view and
- * XfdesktopIconView.view, or the box is painted with the opaque view colour. */
+ * XfdesktopIconView.view, or the box is painted with the opaque view colour.
+ * The desktop's :focus variant is needed because the desktop label rules
+ * (further down) list XfdesktopIconView.view:focus too. */
 .rubberband,
 .view.rubberband,
 .view.rubberband:backdrop,
 iconview.view.rubberband:backdrop,
 treeview.view.rubberband:backdrop,
 XfdesktopIconView.view.rubberband,
+XfdesktopIconView.view.rubberband:focus,
 XfdesktopIconView.view.rubberband:backdrop,
 rubberband,
 treeview.view rubberband,
@@ -119,6 +122,13 @@ iconview rubberband,
 flowbox rubberband {
   border: 1px solid @focus_ring_color;
   background-color: alpha(@selected_bg_color, 0.4);
+}
+
+/* Keep the desktop rubberband square; the label rules give the view 9px. */
+XfdesktopIconView.view.rubberband,
+XfdesktopIconView.view.rubberband:focus,
+XfdesktopIconView.view.rubberband:backdrop {
+  border-radius: 0;
 }
 
 /* ---------------------------------------------- window decorations, CSD */
@@ -1224,6 +1234,15 @@ XfdesktopIconView.view:selected:backdrop {
   color: #ffffff;
   border-radius: 9px;
   -gtk-outline-radius: 9px;
+}
+
+/* Selected icon tint. xfdesktop paints selected icons with the colour of
+ * the .cell :active state at a fixed 40% opacity; without this they get
+ * the white label colour and look washed out. The tint is the accent
+ * colour darkened. :not(.label) keeps the
+ * label text (drawn with .cell.label) white. */
+XfdesktopIconView.view.cell:active:not(.label) {
+  color: mix(@accent_bg_color, #000000, 0.8);
 }
 
 /* Notifications (xfce4-notifyd) */
