@@ -35,7 +35,6 @@ VARIANTS = {
         "bg": (255, 255, 255),             # headerbar_bg_color
         "bg_backdrop": (250, 250, 251),    # headerbar_backdrop_color
         "fg": INK, "fg_alpha": 0.80,       # headerbar_fg_color
-        "shade_alpha": 0.12,               # headerbar_shade_color
         "border": INK, "border_alpha": 0.18,
     },
     "-dark": {
@@ -44,7 +43,6 @@ VARIANTS = {
         "bg": (34, 34, 38),                # #222226
         "bg_backdrop": (34, 34, 38),       # #222226
         "fg": (255, 255, 255), "fg_alpha": 1.0,
-        "shade_alpha": 0.36,
         "border": (0, 0, 0), "border_alpha": 0.80,
     },
 }
@@ -184,7 +182,6 @@ class Palette:
     def __init__(self, v, focused):
         self.bg = v["bg"] if focused else v["bg_backdrop"]
         self.border = mix(v["border"], v["border_alpha"], self.bg)
-        self.shade = mix(INK, v["shade_alpha"], self.bg)
         fade = 1.0 if focused else BACKDROP_OPACITY
         self.fg = v["fg"]
         self.fg_alpha = v["fg_alpha"] * fade
@@ -194,8 +191,6 @@ class Palette:
         """Colour of a plain titlebar pixel in row y."""
         if y < BORDER:
             return self.border
-        if y == TITLE_H - 1:
-            return self.shade
         return self.bg
 
 
@@ -223,9 +218,8 @@ def corner(pal, right, radius):
             inner = coverage(d + BORDER)     # inside the border band
             if outer < 0.5:
                 continue                     # transparent (xfwm uses a 1-bit mask)
-            fill = pal.shade if (y == TITLE_H - 1 and lx >= BORDER) else pal.bg
             k = min(1.0, inner / outer)
-            img.set(x, y, mix(fill, k, pal.border))
+            img.set(x, y, mix(pal.bg, k, pal.border))
     return img
 
 
