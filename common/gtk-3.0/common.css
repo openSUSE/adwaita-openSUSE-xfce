@@ -1190,6 +1190,11 @@ scrollbar.overlay-indicator:not(.dragging):not(.hovering) {
   -GtkTreeView-horizontal-separator: 6px;
 }
 
+/* Application names in bold */
+#whiskermenu-window .view {
+  font-weight: bold;
+}
+
 /* ...but keep selected items (keyboard focus, hover) highlighted */
 #whiskermenu-window .view:selected,
 #whiskermenu-window .view:selected:focus,
