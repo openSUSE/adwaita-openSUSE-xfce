@@ -1184,6 +1184,12 @@ scrollbar.overlay-indicator:not(.dragging):not(.hovering) {
   background-color: transparent;
 }
 
+/* List view: roomier rows */
+#whiskermenu-window treeview.view {
+  -GtkTreeView-vertical-separator: 8px;
+  -GtkTreeView-horizontal-separator: 6px;
+}
+
 /* ...but keep selected items (keyboard focus, hover) highlighted */
 #whiskermenu-window .view:selected,
 #whiskermenu-window .view:selected:focus,
