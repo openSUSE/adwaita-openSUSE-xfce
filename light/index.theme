@@ -7,6 +7,6 @@ Encoding=UTF-8
 [X-GNOME-Metatheme]
 GtkTheme=Adwaita-openSUSE-xfce
 MetacityTheme=Adwaita-openSUSE-xfce
-IconTheme=Adwaita
+IconTheme=adwaita-xfce
 CursorTheme=Adwaita
 ButtonLayout=:minimize,maximize,close
