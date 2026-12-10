@@ -99,14 +99,6 @@ def sd_polygon(px, py, pts):
     return -d if inside else d
 
 
-def sd_wedge(px, py, r=0.75):
-    """Maximize wedge in the top-right corner (16px grid): a square with a
-    circular bite taken from its inner side, all corners rounded by r."""
-    a = sd_box(px, py, 7, 4, 12, 9, 1) + r            # square, shrunk by r
-    b = r - (math.hypot(px - 7, py - 9) - 3.75)       # outside the bite, shrunk by r
-    return math.hypot(max(a, 0), max(b, 0)) + min(max(a, b), 0) - r
-
-
 def sd_circle(px, py, cx, cy, r):
     return math.hypot(px - cx, py - cy) - r
 
@@ -120,11 +112,12 @@ ICONS = {
     "close": lambda x, y: min(sd_segment(x, y, 4.5, 4.5, 11.5, 11.5, 1.75),
                               sd_segment(x, y, 11.5, 4.5, 4.5, 11.5, 1.75)),
     "hide": lambda x, y: sd_segment(x, y, 4.5, 11, 11.5, 11, 1.75),
-    # Maximize: two solid wedges with rounded ends in opposite corners.
-    "maximize": lambda x, y: min(sd_wedge(x, y), sd_wedge(16 - x, 16 - y)),
-    # Restore (shown while maximized): solid rounded square with a hole.
-    "maximize-toggled": lambda x, y: max(sd_box(x, y, 4, 4, 12, 12, 1.25),
-                                         -sd_box(x, y, 6, 7, 10, 10, 0.75)),
+    # Maximize: hollow rounded square, as in libadwaita.
+    "maximize": lambda x, y: max(sd_box(x, y, 4, 4, 12, 12, 1.25),
+                                 -sd_box(x, y, 6, 6, 10, 10, 0.25)),
+    # Restore (shown while maximized): smaller hollow rounded square.
+    "maximize-toggled": lambda x, y: max(sd_box(x, y, 5, 5, 11, 11, 1),
+                                         -sd_box(x, y, 7, 7, 9, 9, 0.25)),
     "menu": lambda x, y: min(sd_segment(x, y, 4, yy, 12, yy, 1.5) for yy in (4.75, 8, 11.25)),
     "shade": lambda x, y: sd_polyline(x, y, [(4.5, 10), (8, 6.5), (11.5, 10)], 1.75),
     "shade-toggled": lambda x, y: sd_polyline(x, y, [(4.5, 6.5), (8, 10), (11.5, 6.5)], 1.75),
